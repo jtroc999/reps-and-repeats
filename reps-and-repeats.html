@@ -164,7 +164,7 @@ textarea{resize:vertical; min-height:52px;}
 .modal-timer .mt-btn{padding:10px 18px; border-radius:8px; border:none; font-family:inherit; font-weight:600; font-size:14px; cursor:pointer;}
 .modal-timer .mt-start{background:var(--ochre); color:var(--bg);}
 .modal-timer .mt-stop{background:none; border:1px solid var(--ochre); color:var(--ochre);}
-.modal-timer .mt-done{color:var(--green); font-size:15px; font-weight:600;}
+.modal-timer .mt-done{color:var(--green); font-size:15px; font-weight:600; cursor:pointer; background:var(--bg3); border:1px solid var(--green);}
 .modal-rest{display:none; align-items:center; justify-content:space-between; background:var(--bg3); border:1px solid var(--border2); border-radius:9px; padding:10px 14px; margin-bottom:14px; font-size:13px; color:var(--text2);}
 .modal-rest.show{display:flex;}
 .modal-rest .mr-num{font-family:'Big Shoulders Display',sans-serif; font-size:20px; color:var(--slate); margin-right:8px;}
@@ -222,7 +222,7 @@ textarea{resize:vertical; min-height:52px;}
       <button class="btn-backup" onclick="document.getElementById('restore-file').click()">Restore from backup</button>
       <input type="file" id="restore-file" accept="application/json" style="display:none;" onchange="restoreData(event)">
     </div>
-    <div class="version-tag">v11.09.26.1</div>
+    <div class="version-tag">v11.15.26.1</div>
   </main>
 </div>
 
@@ -344,57 +344,57 @@ const CORE = [
 // A day is made of up to two movable parts: `run` and `strength`. Title,
 // tag, type, items and the run-log fields are all DERIVED from them by
 // deriveDay() — never set those by hand.
-const WEEK_START = '2026-11-09';
+const WEEK_START = '2026-11-16';
 const PLAN = [
-  { key:'mon', date:'2026-11-09', label:'Mon',
-    run: {"tag":"Run","title":"W2 Monday Run: Easy 3.75mi","intensity":1,"blurb":"Week 2 of the 5K build. 3.75mi easy, no faster than 9:00/mi. Last Saturday’s long run was the model: 5 miles with HR around 120 the whole way. Set the treadmill speed once and leave it — Monday’s run last week crept from 8:59 to 8:18 and the HR climbed with it.","segments":[{"type":"easy","label":"Easy run","dist":3.75,"cap":"9:00","note":"Set the speed once, then leave it"}]},
+  { key:'mon', date:'2026-11-16', label:'Mon',
+    run: {"tag":"Run","title":"W3 Monday Run: Easy 4mi","intensity":1,"blurb":"Week 3 of the 5K build. 4 miles easy, no faster than 9:00/mi. Last Monday's 8:48 average with heart rate around 110 is exactly the effort to repeat. Set the treadmill once and leave it.","segments":[{"type":"easy","label":"Easy run","dist":4,"cap":"9:00","note":"Set the speed once, then leave it"}]},
     strength: null },
-  { key:'tue', date:'2026-11-10', label:'Tue',
+  { key:'tue', date:'2026-11-17', label:'Tue',
     run: null,
-    strength: {"kind":"strength","tag":"Home","title":"Home strength (gym swap)","intensity":2,"blurb":"One-time home version of Tuesday's gym session because you're working from home. It mirrors the gym order: legs, push, pull, hinge, press, legs, core, row. Your standing gym targets and machine weights are unchanged and Thursday stays a normal gym day if you're at work. Same moves as the Nov 5 home swap with about one extra rep or 5 seconds each. Dumbbells top out at 15 lb. Log wall-sit as seconds held.","items":[
-        {"id":"hsplit","icon":"standquad","name":"Rear-Foot-Elevated Split Squat","sets":3,"reps":"10","meta":"3 × 10 each side","weight":15,"gifUrl":"gifs/rear-foot-elevated-split-squat.jpg","desc":"Back foot on a chair or bench, kettlebell at your chest. Lower straight down until the front thigh is parallel, drive through the front heel. Do all reps on one leg, then switch."},
-        {"id":"hpushup","icon":"press","name":"Tempo Push-Up","sets":3,"reps":"13","meta":"3 × 13","weight":0,"gifUrl":"gifs/tempo-push-up.jpg","desc":"3 seconds down, 1 second pause at the bottom, push up. Body in one line. Drop to knees only for the last reps if form breaks."},
-        {"id":"hbandlat","icon":"pull","name":"Band Lat Pulldown","sets":3,"reps":"16","meta":"3 × 16","weight":0,"gifUrl":"gifs/band-lat-pulldown.jpg","desc":"Anchor the band overhead, kneel or stand tall, pull elbows down to your ribs, squeeze, return slowly."},
-        {"id":"hslrdl","icon":"standquad","name":"Single-Leg Romanian Deadlift","sets":3,"reps":"10","meta":"3 × 10 each side","weight":15,"gifUrl":"gifs/single-leg-romainan-deadlift.jpg","desc":"Dumbbell in the hand opposite the standing leg. Hinge at the hip with a flat back while the free leg reaches behind you. Stand tall by squeezing the glute."},
-        {"id":"hohp","icon":"press","name":"Standing Dumbbell Overhead Press","sets":3,"reps":"13","meta":"3 × 13","weight":15,"gifUrl":"gifs/standing-overhead-dumbell-press.jpg","desc":"Dumbbells at shoulder height, brace the core, press straight overhead without leaning back, lower with control."},
-        {"id":"hwallsit","icon":"standquad","name":"Weighted Wall Sit","sets":3,"reps":"50","meta":"3 × 50 sec","weight":15,"gifUrl":"gifs/weighted-wallsit.jpg","desc":"Back flat on the wall, thighs parallel to the floor, kettlebell held on your thighs. Log seconds held. Add 5 seconds from last time."},
-        {"id":"hlegraise","icon":"core","name":"Lying Leg Raise","sets":3,"reps":"16","meta":"3 × 16","weight":0,"gifUrl":"gifs/lying-leg-raise.jpg","desc":"Lower back pressed into the floor, legs straight, lower slowly until just above the floor, raise to vertical."},
-        {"id":"hdbrow","icon":"pull","name":"Single-Arm Dumbbell Row","sets":3,"reps":"13","meta":"3 × 13 each side","weight":15,"gifUrl":"gifs/single-arm-dumbell-row.jpg","desc":"Hand and knee on a bench or chair, flat back, pull the dumbbell to your hip, squeeze the shoulder blade, lower slowly."}
+    strength: {"kind":"strength","tag":"Gym","title":"Standing routine","intensity":2,"blurb":"Back to the regular gym session. Seated Row and Hanging Knee Raise step up a rep because both landed every set twice in a row (Row 13/12/12 → 14/13/13, Knee Raise 16 → 17). Leg Press held at 135 lb 15/15/15 after landing it once, so it needs one more clean session before it climbs. Bench, Lat Pulldown and Shoulder Press hold since you landed targets without exceeding them. Leg Curl holds at 13/13/13 (13/13/10 again, set 3 short). Leg Extension stays 15/15/15 at 30 lb with the slow 3-second lowering.","items":[
+        {"id":"legpress","icon":"press","name":"Machine Leg Press","sets":3,"reps":"15/15/15","meta":"3 sets","weight":135,"gifUrl":"gifs/machine-leg-press.gif","desc":"Feet shoulder-width on the plate, release the safety, lower to about 90° at the knee, drive through the heels back up."},
+        {"id":"benchpress","icon":"press","name":"Machine Bench/Chest Press","sets":3,"reps":"10/10/10","meta":"3 sets","weight":120,"gifUrl":"gifs/machine-bench-chest-press.gif","desc":"Seat and press-arm angle set so handles line up with mid/upper chest. Press to full extension without locking elbows hard, lower back to chest level."},
+        {"id":"latpulldown","icon":"pulldown","name":"Machine Lat Pulldown","sets":3,"reps":"15/15/14","meta":"3 sets","weight":75,"gifUrl":"gifs/machine-lat-pulldown.gif","desc":"Thigh pad locked down, overhand grip slightly wider than shoulder-width, chest lifted, pull to upper chest, controlled return."},
+        {"id":"legcurl","icon":"row","name":"Machine Leg Curl (prone)","sets":3,"reps":"13/13/13","meta":"3 sets","weight":30,"gifUrl":"gifs/machine-leg-curl-prone.gif","desc":"Pad rests against the back of the ankles/lower calves. Curl toward the glutes, squeeze at full flexion, slow release."},
+        {"id":"shoulderpress","icon":"press","name":"Machine Shoulder Press","sets":3,"reps":"15/14/14","meta":"3 sets","weight":75,"gifUrl":"gifs/machine-shoulder-press.gif","desc":"Seat low enough that handles start at shoulder height, press to full extension overhead, lower under control back to shoulder level."},
+        {"id":"legext","icon":"row","name":"Machine Leg Extension","sets":3,"reps":"15/15/15","meta":"3 sets","weight":30,"gifUrl":"gifs/machine-leg-extension.gif","desc":"Back pad set so knees line up with the machine’s pivot. Sit back firmly, extend to straight without snapping the knees, control the lower. This week add a slow 3-second lowering on every rep instead of more weight."},
+        {"id":"kneeraise","icon":"birddog","name":"Hanging Knee Raise","sets":3,"reps":"17/17/17","meta":"3 × 16, bodyweight","gifUrl":"gifs/hanging-knee-raise.gif","desc":"Hang from the bar, raise your knees toward your chest under control — no swinging. Lower slowly back to a dead hang."},
+        {"id":"seatedrow","icon":"row","name":"Cable Seated Row","sets":3,"reps":"14/13/13","meta":"3 sets","weight":120,"gifUrl":"gifs/cable-seated-row.gif","desc":"Feet on the foot plates, chest up, pull the handles to the lower torso, squeeze the shoulder blades together, control the return."}
       ]} },
-  { key:'wed', date:'2026-11-11', label:'Wed',
-    run: {"tag":"Run","title":"W2 Wednesday Run: 5×½ mile","intensity":3,"blurb":"One more rep than last week: five half-mile reps at 7:40/mi, that’s 7.8 mph on the treadmill, with 90s walking rests. Last week’s reps came in at 6:38–7:06, around 8.7 mph, which is 45+ seconds a mile too fast — that’s a different workout. Set the speed to 7.8 before each rep and stay there; if the display says 8.0 or higher, you’re over. Check Garmin readiness in the morning: 60 or higher, run all 5; below 60, run 4 and keep the cool down.","segments":[{"type":"warmup","label":"Warm-up","dist":1.25,"cap":"9:10","note":"Conversational pace"},{"type":"rest","label":"Walking rest","dur":90},{"repeat":5,"steps":[{"type":"work","label":"Half-mile rep","dist":0.5,"pace":"7:40","range":["7:30","7:50"],"note":"7.8 mph — hard but controlled"},{"type":"rest","label":"Walking rest","dur":90}]},{"type":"cool","label":"Cool down","dist":0.75,"cap":"9:10","note":"Conversational pace or slower"}]},
+  { key:'wed', date:'2026-11-18', label:'Wed',
+    run: {"tag":"Run","title":"W3 Wednesday Run: Tempo 2×1.25mi","intensity":3,"blurb":"Your first tempo run, built to fit about 45 minutes. Two 1.25-mile blocks at 8:10/mi (7.3 mph), a touch slower than your 7:46 race pace, with a 90-second walk between. Tempo should feel comfortably hard: you can say a few words but not hold a conversation. Last week the half-mile reps started about 15 seconds too fast and faded, so set 7.3 before each block and leave it. If the display shows 7.6 or higher, you're over. If Garmin readiness is below 60, run just the first block and extend the cool down.","segments":[{"type":"warmup","label":"Warm-up","dist":1.25,"cap":"9:10","note":"Conversational pace"},{"type":"rest","label":"Walking rest","dur":90},{"repeat":2,"steps":[{"type":"work","label":"Tempo block","dist":1.25,"pace":"8:10","range":["8:00","8:20"],"note":"7.3 mph — comfortably hard, steady"},{"type":"rest","label":"Walking rest","dur":90}]},{"type":"cool","label":"Cool down","dist":1,"cap":"9:10","note":"Conversational pace or slower"}]},
     strength: null },
-  { key:'thu', date:'2026-11-12', label:'Thu',
+  { key:'thu', date:'2026-11-19', label:'Thu',
     run: null,
-    strength: {"kind":"strength","tag":"Gym","title":"Standing routine","intensity":2,"blurb":"Same session as Tuesday with the same targets. Wednesday’s intervals come first, so if your legs are heavy the − button is there for Leg Press or Leg Extension.","items":[
+    strength: {"kind":"strength","tag":"Gym","title":"Standing routine","intensity":2,"blurb":"Same session as Tuesday, same targets. Wednesday's tempo run comes first, so use the − button on Leg Press or Leg Extension if your legs are heavy.","items":[
         {"id":"legpress2","icon":"press","name":"Machine Leg Press","sets":3,"reps":"15/15/15","meta":"3 sets","weight":135,"gifUrl":"gifs/machine-leg-press.gif","desc":"Feet shoulder-width on the plate, release the safety, lower to about 90° at the knee, drive through the heels back up."},
         {"id":"benchpress2","icon":"press","name":"Machine Bench/Chest Press","sets":3,"reps":"10/10/10","meta":"3 sets","weight":120,"gifUrl":"gifs/machine-bench-chest-press.gif","desc":"Seat and press-arm angle set so handles line up with mid/upper chest. Press to full extension without locking elbows hard, lower back to chest level."},
         {"id":"latpulldown2","icon":"pulldown","name":"Machine Lat Pulldown","sets":3,"reps":"15/15/14","meta":"3 sets","weight":75,"gifUrl":"gifs/machine-lat-pulldown.gif","desc":"Thigh pad locked down, overhand grip slightly wider than shoulder-width, chest lifted, pull to upper chest, controlled return."},
         {"id":"legcurl2","icon":"row","name":"Machine Leg Curl (prone)","sets":3,"reps":"13/13/13","meta":"3 sets","weight":30,"gifUrl":"gifs/machine-leg-curl-prone.gif","desc":"Pad rests against the back of the ankles/lower calves. Curl toward the glutes, squeeze at full flexion, slow release."},
         {"id":"shoulderpress2","icon":"press","name":"Machine Shoulder Press","sets":3,"reps":"15/14/14","meta":"3 sets","weight":75,"gifUrl":"gifs/machine-shoulder-press.gif","desc":"Seat low enough that handles start at shoulder height, press to full extension overhead, lower under control back to shoulder level."},
         {"id":"legext2","icon":"row","name":"Machine Leg Extension","sets":3,"reps":"15/15/15","meta":"3 sets","weight":30,"gifUrl":"gifs/machine-leg-extension.gif","desc":"Back pad set so knees line up with the machine’s pivot. Sit back firmly, extend to straight without snapping the knees, control the lower. This week add a slow 3-second lowering on every rep instead of more weight."},
-        {"id":"kneeraise2","icon":"birddog","name":"Hanging Knee Raise","sets":3,"reps":"16/16/16","meta":"3 × 16, bodyweight","gifUrl":"gifs/hanging-knee-raise.gif","desc":"Hang from the bar, raise your knees toward your chest under control — no swinging. Lower slowly back to a dead hang."},
-        {"id":"seatedrow2","icon":"row","name":"Cable Seated Row","sets":3,"reps":"13/12/12","meta":"3 sets","weight":120,"gifUrl":"gifs/cable-seated-row.gif","desc":"Feet on the foot plates, chest up, pull the handles to the lower torso, squeeze the shoulder blades together, control the return."}
+        {"id":"kneeraise2","icon":"birddog","name":"Hanging Knee Raise","sets":3,"reps":"17/17/17","meta":"3 × 16, bodyweight","gifUrl":"gifs/hanging-knee-raise.gif","desc":"Hang from the bar, raise your knees toward your chest under control — no swinging. Lower slowly back to a dead hang."},
+        {"id":"seatedrow2","icon":"row","name":"Cable Seated Row","sets":3,"reps":"14/13/13","meta":"3 sets","weight":120,"gifUrl":"gifs/cable-seated-row.gif","desc":"Feet on the foot plates, chest up, pull the handles to the lower torso, squeeze the shoulder blades together, control the return."}
       ]} },
-  { key:'fri', date:'2026-11-13', label:'Fri',
-    run: {"tag":"Run","title":"W2 Friday Run: Easy 3.5mi + strides","intensity":1,"blurb":"Easy 3.5mi with four strides at the end. Strides are fast but relaxed, around 7:15/mi (8.3 mph), about 100 meters each, with a minute of walking between. Last week’s strides came in at 7:38–7:58 — a little more pop is fine, as long as it’s smooth rather than a sprint.","segments":[{"type":"easy","label":"Easy run","dist":3.5,"cap":"9:00","note":"Conversational"},{"repeat":4,"steps":[{"type":"work","label":"Stride (~100 m)","dist":0.06,"pace":"7:15","note":"Fast but relaxed, not a sprint"},{"type":"rest","label":"Walking rest","dur":60}]}]},
+  { key:'fri', date:'2026-11-20', label:'Fri',
+    run: {"tag":"Run","title":"W3 Friday Run: Easy 3.75mi + strides","intensity":1,"blurb":"Easy 3.75mi with four strides at the end. Strides are fast but relaxed, about 7:30/mi (8.0 mph) for roughly 100 meters, with a minute of walking between. Last week's strides faded from 7:45 to 9:06, so keep them short and snappy, not long and grinding.","segments":[{"type":"easy","label":"Easy run","dist":3.75,"cap":"9:00","note":"Conversational"},{"repeat":4,"steps":[{"type":"work","label":"Stride (~100 m)","dist":0.06,"pace":"7:30","note":"Fast but relaxed, not a sprint"},{"type":"rest","label":"Walking rest","dur":60}]}]},
     strength: null },
-  { key:'sat', date:'2026-11-14', label:'Sat',
-    run: {"tag":"Run","title":"W2 Saturday Run: Long 5.5mi","intensity":2,"blurb":"Long run, 5.5mi (up from 5). Keep it conversational, no faster than 9:00/mi. Same plan as last week, which worked: HR stayed in the low 120s. Outdoors if the weather’s good. The home circuit follows.","segments":[{"type":"easy","label":"Long run","dist":5.5,"cap":"9:00","note":"Chatty pace — outdoors if you can"}]},
-    strength: {"kind":"strength","tag":"Home","title":"Home strength circuit","intensity":2,"blurb":"Your usual home circuit on Saturday, after the long run. Same weights and targets as last time — every set landed.","items":[
-        {"id":"kbsquat","icon":"standquad","name":"Kettlebell Goblet Squat","sets":3,"reps":"12","meta":"3 × 12","weight":15,"gifUrl":"gifs/Kettlebell-goblet-squat.gif","desc":"Hold the kettlebell at your chest, elbows tucked. Sit down between your knees with a tall chest, drive up through the whole foot."},
-        {"id":"dbrdl","icon":"standquad","name":"Dumbbell Romanian Deadlift","sets":3,"reps":"12","meta":"3 × 12","weight":12,"gifUrl":"gifs/dumbell-romanian-deadlift.gif","desc":"Soft knees, hips push back, dumbbells slide down the thighs with a flat back. Stand tall by squeezing the glutes. Once all three sets hit 15, move to the 15 lb dumbbells."},
-        {"id":"kbswing","icon":"standquad","name":"Kettlebell Swing","sets":3,"reps":"15","meta":"3 × 15","weight":15,"gifUrl":"gifs/Kettle_swing.gif","desc":"Hinge, don’t squat — snap the hips forward and let the bell float to chest height. Arms are just hooks."},
+  { key:'sat', date:'2026-11-21', label:'Sat',
+    run: {"tag":"Run","title":"W3 Saturday Run: Long 6mi","intensity":2,"blurb":"Long run, 6 miles (up from 5.5). Conversational, no faster than 9:00/mi. Last Saturday's 5.5 miles at 8:45 with heart rate around 112 is the model. The home circuit follows.","segments":[{"type":"easy","label":"Long run","dist":6,"cap":"9:00","note":"Chatty pace"}]},
+    strength: {"kind":"strength","tag":"Home","title":"Home strength circuit","intensity":2,"blurb":"Home circuit after the long run. You landed every target on both Saturdays, so all but Band Pull-Apart step up one rep (Pull-Apart holds at 15 because a set came in at 13 on Nov 7). Weights stay put since dumbbells top out at 15 lb.","items":[
+        {"id":"kbsquat","icon":"standquad","name":"Kettlebell Goblet Squat","sets":3,"reps":"13","meta":"3 × 13","weight":15,"gifUrl":"gifs/Kettlebell-goblet-squat.gif","desc":"Hold the kettlebell at your chest, elbows tucked. Sit down between your knees with a tall chest, drive up through the whole foot."},
+        {"id":"dbrdl","icon":"standquad","name":"Dumbbell Romanian Deadlift","sets":3,"reps":"13","meta":"3 × 13","weight":12,"gifUrl":"gifs/dumbell-romanian-deadlift.gif","desc":"Soft knees, hips push back, dumbbells slide down the thighs with a flat back. Stand tall by squeezing the glutes. Once all three sets hit 15, move to the 15 lb dumbbells."},
+        {"id":"kbswing","icon":"standquad","name":"Kettlebell Swing","sets":3,"reps":"16","meta":"3 × 16","weight":15,"gifUrl":"gifs/Kettle_swing.gif","desc":"Hinge, don’t squat — snap the hips forward and let the bell float to chest height. Arms are just hooks."},
         {"id":"bandpull","icon":"row","name":"Band Pull-Apart","sets":3,"reps":"15","meta":"3 × 15, band","gifUrl":"gifs/band-pull-apart.gif","desc":"Arms straight at chest height, pull the band apart by squeezing the shoulder blades together. Control it back."},
-        {"id":"glutebridge","icon":"birddog","name":"Single-Leg Glute Bridge","sets":3,"reps":"12","meta":"3 × 12/side, bodyweight","gifUrl":"gifs/glute-bridge.gif","desc":"One foot planted, other leg extended. Drive through the heel, hips level, squeeze at the top. Complete all reps each side."},
-        {"id":"ohtricep","icon":"press","name":"Overhead Dumbbell Triceps Extension","sets":3,"reps":"12","meta":"3 × 12","weight":10,"gifUrl":"gifs/Dumbbell-Triceps-Extension.gif","desc":"One dumbbell held overhead with both hands, elbows pointing forward. Lower behind the head, extend fully."},
-        {"id":"dbcurl","icon":"row","name":"Dumbbell Bicep Curl","sets":3,"reps":"20","meta":"3 × 20","weight":15,"gifUrl":"gifs/bicep-curl.gif","desc":"Elbows pinned to your sides, curl up, squeeze, lower slowly. 15 lb is your heaviest pair — once 20s feel easy, slow the lowering to 3 seconds."},
-        {"id":"deadhangcurl","icon":"row","name":"Dead-Hang Dumbbell Bicep Curl","sets":3,"reps":"12","meta":"3 × 12","weight":12,"gifUrl":"gifs/deadhang-biceps-curl.gif","desc":"Let the arm hang fully straight at the bottom of every rep — pause there for a beat, then curl. No swinging."}
+        {"id":"glutebridge","icon":"birddog","name":"Single-Leg Glute Bridge","sets":3,"reps":"13","meta":"3 × 13","gifUrl":"gifs/glute-bridge.gif","desc":"One foot planted, other leg extended. Drive through the heel, hips level, squeeze at the top. Complete all reps each side."},
+        {"id":"ohtricep","icon":"press","name":"Overhead Dumbbell Triceps Extension","sets":3,"reps":"13","meta":"3 × 13","weight":10,"gifUrl":"gifs/Dumbbell-Triceps-Extension.gif","desc":"One dumbbell held overhead with both hands, elbows pointing forward. Lower behind the head, extend fully."},
+        {"id":"dbcurl","icon":"row","name":"Dumbbell Bicep Curl","sets":3,"reps":"21","meta":"3 × 21","weight":15,"gifUrl":"gifs/bicep-curl.gif","desc":"Elbows pinned to your sides, curl up, squeeze, lower slowly. 15 lb is your heaviest pair — once 20s feel easy, slow the lowering to 3 seconds."},
+        {"id":"deadhangcurl","icon":"row","name":"Dead-Hang Dumbbell Bicep Curl","sets":3,"reps":"13","meta":"3 × 13","weight":12,"gifUrl":"gifs/deadhang-biceps-curl.gif","desc":"Let the arm hang fully straight at the bottom of every rep — pause there for a beat, then curl. No swinging."}
       ]} },
-  { key:'sun', date:'2026-11-15', label:'Sun',
+  { key:'sun', date:'2026-11-22', label:'Sun',
     run: null,
     strength: null,
-    restTitle: "Easy day", restBlurb: "No run or lifting today. A walk for your step goal is plenty, plus the plank challenge and calf raises as usual. Tonight we plan week 3, which includes your first tempo run." },
+    restTitle: "Easy day", restBlurb: "No run or lifting today. A walk for your step goal is plenty, plus the plank challenge and calf raises as usual. Tonight we plan week 4, which is a lighter step-back week before the final push." },
 ];
 
 // ── STORAGE (localStorage — this file is meant to be opened standalone
@@ -1219,7 +1219,7 @@ function restDurFor(kind){
 }
 
 function showRestChip(rowId, kind){
-  hideRestChip(rowId);
+  Object.keys(restTimers).forEach(id=>hideRestChip(id)); // a new set finished: older countdowns are moot
   const dur = restDurFor(kind);
   if(dur <= 0) return;
   const chip = document.getElementById('rest-'+rowId);
@@ -1228,15 +1228,13 @@ function showRestChip(rowId, kind){
   if(numEl) numEl.textContent = remaining;
   if(chip) chip.classList.add('show');
   restTimers[rowId] = {interval:null, remaining};
-  if(isModalRow(rowId)) renderModalRest(rowId);
+  renderModalRest();
   const iv = setInterval(()=>{
     remaining--;
     restTimers[rowId].remaining = remaining;
     if(numEl) numEl.textContent = remaining;
-    if(isModalRow(rowId)){
-      const mrEl = document.getElementById('modal-restnum');
-      if(mrEl) mrEl.textContent = remaining;
-    }
+    const mrEl = document.getElementById('modal-restnum');
+    if(mrEl && activeRestId()===rowId) mrEl.textContent = remaining;
     if(remaining === 3) playWarningBeep();
     if(remaining<=0){ playEndChime(); hideRestChip(rowId); }
   },1000);
@@ -1246,7 +1244,14 @@ function hideRestChip(rowId){
   if(restTimers[rowId]){ clearInterval(restTimers[rowId].interval); delete restTimers[rowId]; }
   const chip = document.getElementById('rest-'+rowId);
   if(chip) chip.classList.remove('show');
-  if(isModalRow(rowId)) renderModalRest(rowId);
+  renderModalRest();
+}
+// The most recently started rest countdown, wherever it started. The modal
+// shows this on every item so the timer follows you from set to set and
+// from one exercise to the next.
+function activeRestId(){
+  const ids = Object.keys(restTimers);
+  return ids.length ? ids[ids.length-1] : null;
 }
 
 // Icons for holds/stretches shouldn't animate — the stillness IS the
@@ -1338,7 +1343,7 @@ function renderModalContent(){
   document.getElementById('modal-meta').textContent = item.meta || '';
 
   renderModalTimer(dateKey, itemId, item, kind);
-  renderModalRest(dateKey+'-'+itemId);
+  renderModalRest();
 
   const weightArea = document.getElementById('modal-weight-area');
   if(item.weight !== undefined && item.weight !== null){
@@ -1373,7 +1378,7 @@ function renderModalTimer(dateKey, itemId, item, kind){
   const done = (bucket[itemId]||0) >= 1;
   const active = activeTimers[rowId];
   if(done){
-    area.innerHTML = '<div class="modal-timer"><span class="mt-done">\u2713 Done</span></div>';
+    area.innerHTML = '<div class="modal-timer"><button class="mt-btn mt-done" onclick="closeExModal()">\u2713 Done</button></div>';
   } else if(active){
     area.innerHTML = '<div class="modal-timer"><span class="mt-num" id="modal-tnum">'+active.remaining+'</span>'+
       '<button class="mt-btn mt-stop" onclick="stopItemTimer(\''+rowId+'\')">Stop</button></div>';
@@ -1382,10 +1387,11 @@ function renderModalTimer(dateKey, itemId, item, kind){
   }
 }
 
-function renderModalRest(rowId){
+function renderModalRest(){
   const area = document.getElementById('modal-rest-area');
   if(!area) return;
-  const rt = restTimers[rowId];
+  const rowId = activeRestId();
+  const rt = rowId ? restTimers[rowId] : null;
   if(rt){
     area.innerHTML = '<div class="modal-rest show"><div><span class="mr-num" id="modal-restnum">'+rt.remaining+'</span>rest, then keep going</div>'+
       '<button class="rest-skip" onclick="hideRestChip(\''+rowId+'\')">Skip</button></div>';
